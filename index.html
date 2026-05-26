@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair By Yollie — Premium Hair Salon, Hectorville</title>
+  <meta name="description" content="Hair By Yollie — your destination for premium haircuts, colour, and styling in Hectorville. Book your appointment today." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:    { DEFAULT: '#EDE8E3', light: '#FAF7F4', dark: '#DDD5CC' },
+            chestnut: { DEFAULT: '#7B5241', light: '#9B6E5B', dark: '#5C3C2E', deeper: '#3D2015' },
+            taupe:    { DEFAULT: '#B8967E', light: '#D4B8A5', dark: '#8A6F5A' },
+            bark:     { DEFAULT: '#3D2B1F', light: '#5C4235' },
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body:    ['"Jost"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --cream:       #EDE8E3;
+      --cream-light: #FAF7F4;
+      --cream-dark:  #DDD5CC;
+      --chestnut:    #7B5241;
+      --chestnut-l:  #9B6E5B;
+      --chestnut-d:  #5C3C2E;
+      --taupe:       #B8967E;
+      --taupe-l:     #D4B8A5;
+      --bark:        #3D2B1F;
+      --off-white:   #FDFAF7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar { display: none; }
+    html { font-family: 'Jost', system-ui, sans-serif; color: var(--bark); background: var(--cream-light); }
+
+    /* Grain overlay */
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-repeat: repeat; opacity: 0.6;
+    }
+    body > * { position: relative; z-index: 1; }
+
+    /* ══ SCROLL PROGRESS BAR ══ */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 500;
+      height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, var(--taupe) 0%, var(--chestnut) 60%, var(--chestnut-d) 100%);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* ══ NAVIGATION ══ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.45s ease, box-shadow 0.45s ease, padding 0.35s ease;
+    }
+    .nav-inner {
+      max-width: 90rem; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 4rem;
+      transition: padding 0.35s ease;
+    }
+    #nav.scrolled {
+      background: rgba(253, 250, 247, 0.96);
+      backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 1px 0 rgba(61,43,31,0.07), 0 6px 28px rgba(61,43,31,0.07);
+    }
+    #nav.scrolled .nav-inner { padding-top: 6px; padding-bottom: 6px; }
+
+    /* ── Logo ── */
+    .nav-logo-link { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .nav-logo {
+      height: 90px;
+      width: auto;
+      display: block;
+      /* mix-blend-mode: multiply makes the white background of the PNG transparent
+         so the chestnut text floats directly on whatever is behind the nav */
+      mix-blend-mode: multiply;
+      filter: contrast(1.1) saturate(1.05);
+      transition: height 0.35s ease, transform 0.35s cubic-bezier(0.34,1.3,0.64,1), filter 0.3s ease;
+    }
+    .nav-logo:hover {
+      transform: scale(1.04);
+      filter: contrast(1.18) saturate(1.15) drop-shadow(0 3px 10px rgba(123,82,65,0.22));
+    }
+    #nav.scrolled .nav-logo { height: 70px; }
+
+    /* Nav links */
+    .nav-link {
+      font-family: 'Jost', sans-serif; font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--bark); text-decoration: none;
+      position: relative; transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+      background: var(--chestnut);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.32s cubic-bezier(0.65,0,0.35,1);
+    }
+    .nav-link:hover { color: var(--chestnut); }
+    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Jost', sans-serif; font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+      color: var(--off-white); background: var(--chestnut);
+      padding: 13px 28px; border-radius: 2px; border: 1.5px solid var(--chestnut);
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      animation: pulse-glow 3.5s ease-in-out infinite;
+    }
+    .btn-primary:hover {
+      background: var(--chestnut-d); border-color: var(--chestnut-d);
+      box-shadow: 0 6px 24px rgba(123,82,65,0.35);
+      transform: translateY(-2px); animation: none;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Jost', sans-serif; font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+      color: var(--chestnut); background: transparent;
+      padding: 12px 28px; border-radius: 2px; border: 1.5px solid var(--chestnut);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .btn-outline:hover { background: var(--chestnut); color: var(--off-white); transform: translateY(-2px); }
+    .btn-primary-light {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Jost', sans-serif; font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+      color: var(--chestnut); background: var(--cream-light);
+      padding: 13px 28px; border-radius: 2px; border: 1.5px solid var(--cream-light);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .btn-primary-light:hover { background: var(--cream); border-color: var(--cream); transform: translateY(-2px); }
+
+    /* ── Labels ── */
+    .section-eyebrow {
+      font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--taupe);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.08; color: var(--bark);
+    }
+    .ornament {
+      display: flex; align-items: center; gap: 14px; color: var(--taupe); font-size: 0.7rem; letter-spacing: 0.2em;
+    }
+    .ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: var(--taupe-l); max-width: 60px; }
+
+    /* ══ HERO ══ */
+    #hero {
+      min-height: 100vh; background: var(--cream);
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-img-col { min-height: 60vw; order: -1; }
+    }
+    .hero-text-col {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 150px 5vw 100px 7vw; position: relative; z-index: 2;
+    }
+    .hero-img-col {
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #C9A98A 0%, #B8896A 40%, #9B7055 70%, #7B5241 100%);
+    }
+    .hero-img-col img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      filter: saturate(0.92); will-change: transform; transform: scale(1.08);
+    }
+    .hero-img-col::after {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(135deg, rgba(237,232,227,0.2) 0%, transparent 40%),
+                  linear-gradient(to top, rgba(61,43,31,0.25) 0%, transparent 55%);
+    }
+
+    /* Hero headline — line-by-line wipe */
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5.6rem);
+      font-weight: 300; line-height: 1.06; letter-spacing: -0.02em; color: var(--bark);
+    }
+    .hero-headline em { font-style: italic; color: var(--chestnut); font-weight: 400; }
+    .hero-line-wrap { display: block; overflow: hidden; }
+    .hero-line-inner {
+      display: block;
+      transform: translateY(110%);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-line-inner.in { transform: translateY(0); }
+
+    .hero-sub {
+      font-family: 'Jost', sans-serif; font-size: 0.95rem; font-weight: 300;
+      line-height: 1.85; letter-spacing: 0.02em; color: var(--chestnut-d); opacity: 0.85;
+    }
+    .hero-divider { width: 48px; height: 1px; background: var(--taupe); }
+
+    /* Floating deco rings */
+    .hero-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(184,150,126,0.18); pointer-events: none; will-change: transform;
+    }
+
+    /* ══ TICKER ══ */
+    .ticker-wrap { overflow: hidden; background: var(--chestnut); color: var(--cream-light); padding: 13px 0; }
+    .ticker-track { display: flex; gap: 64px; width: max-content; animation: ticker 28s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item { white-space: nowrap; font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+    .ticker-dot { color: var(--taupe-l); opacity: 0.7; }
+
+    /* ══ SERVICES ══ */
+    #services { background: var(--cream-light); }
+    .service-card {
+      background: var(--cream); border: 1px solid rgba(184,150,126,0.2);
+      border-radius: 4px; padding: 40px 32px;
+      transition: transform 0.4s cubic-bezier(0.34,1.4,0.64,1), box-shadow 0.35s ease, border-color 0.3s ease;
+      cursor: default; position: relative; overflow: hidden;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--taupe-l) 0%, var(--chestnut) 100%);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.65,0,0.35,1);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { box-shadow: 0 12px 32px rgba(123,82,65,0.12), 0 32px 56px rgba(123,82,65,0.08); border-color: rgba(184,150,126,0.5); }
+    .service-num { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; line-height: 1; color: var(--taupe-l); letter-spacing: -0.03em; }
+    .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; line-height: 1.2; color: var(--bark); }
+    .service-desc { font-family: 'Jost', sans-serif; font-size: 0.875rem; font-weight: 300; line-height: 1.78; color: var(--chestnut-d); opacity: 0.8; }
+    .service-tag { display: inline-block; font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6F5A; background: rgba(184,150,126,0.15); padding: 4px 12px; border-radius: 2px; }
+
+    /* ══ ABOUT ══ */
+    #about { background: var(--cream); }
+    .about-img {
+      position: relative; overflow: hidden; border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(61,43,31,0.14), 0 40px 80px rgba(61,43,31,0.08);
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: center top; will-change: transform; }
+    .about-img::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 55%, rgba(61,43,31,0.16)); }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 124px; height: 124px; border-radius: 50%; background: var(--chestnut);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(123,82,65,0.32); animation: float 4.5s ease-in-out infinite; z-index: 2;
+    }
+    .about-badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 500; line-height: 1; color: var(--cream-light); }
+    .about-badge-label { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(253,250,247,0.75); text-align: center; line-height: 1.3; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 400; line-height: 1; color: var(--chestnut); }
+    .stat-label { font-family: 'Jost', sans-serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; color: var(--bark); opacity: 0.65; }
+
+    /* ══ GALLERY ══ */
+    #gallery { background: var(--cream-light); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 290px 290px; gap: 14px;
+    }
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-item--tall { grid-row: span 1; }
+      .gallery-item--wide { grid-column: span 1; }
+    }
+    @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-item { overflow: hidden; border-radius: 4px; position: relative; background: var(--cream-dark); }
+    .gallery-item--tall { grid-row: span 2; }
+    .gallery-item--wide { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s ease;
+      filter: saturate(0.82); will-change: transform;
+    }
+    .gallery-item:hover img { transform: scale(1.08); filter: saturate(1.05); }
+    .gallery-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(61,43,31,0.6) 0%, transparent 55%); opacity: 0; transition: opacity 0.45s ease; }
+    .gallery-item:hover::after { opacity: 1; }
+    .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; z-index: 1; transform: translateY(12px); opacity: 0; transition: transform 0.45s ease, opacity 0.45s ease; }
+    .gallery-item:hover .gallery-overlay { transform: translateY(0); opacity: 1; }
+    .gallery-overlay-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; font-style: italic; color: rgba(253,250,247,0.92); }
+
+    /* ══ QUOTE CALCULATOR ══ */
+    #quote { background: var(--cream); }
+    .quote-service-item {
+      display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+      border: 1px solid rgba(184,150,126,0.22); border-radius: 4px; background: var(--cream-light);
+      cursor: pointer; margin-bottom: 8px; user-select: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .quote-service-item:hover { border-color: rgba(123,82,65,0.4); transform: translateX(5px); box-shadow: 0 2px 12px rgba(123,82,65,0.08); }
+    .quote-service-item.selected { border-color: var(--chestnut); background: rgba(123,82,65,0.05); transform: translateX(5px); }
+    .quote-check { width: 20px; height: 20px; border-radius: 2px; border: 1.5px solid rgba(184,150,126,0.5); display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: transparent; transition: border-color 0.2s, background 0.2s; }
+    .quote-service-item.selected .quote-check { border-color: var(--chestnut); background: var(--chestnut); }
+    .quote-check-tick { opacity: 0; transition: opacity 0.15s; }
+    .quote-service-item.selected .quote-check-tick { opacity: 1; }
+    .quote-service-name { font-family: 'Jost', sans-serif; font-size: 0.875rem; font-weight: 400; color: var(--bark); flex: 1; line-height: 1.4; }
+    .quote-service-duration { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 300; color: var(--chestnut-d); opacity: 0.7; white-space: nowrap; }
+    .quote-service-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--chestnut); white-space: nowrap; min-width: 44px; text-align: right; }
+    .quote-summary-panel { background: var(--bark); border-radius: 4px; padding: 36px 32px; position: sticky; top: 100px; }
+    .quote-summary-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 400; color: var(--cream-light); margin-bottom: 6px; }
+    .quote-summary-subtitle { font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.12em; color: rgba(237,232,227,0.4); margin-bottom: 28px; }
+    .quote-empty { padding: 32px 0; text-align: center; }
+    .quote-empty-icon { font-size: 2.4rem; margin-bottom: 12px; opacity: 0.3; }
+    .quote-empty-text { font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 300; color: rgba(237,232,227,0.4); line-height: 1.7; }
+    .quote-line-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(237,232,227,0.08); gap: 12px; animation: fadeSlideUp 0.25s ease; }
+    .quote-line-name { font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 300; color: rgba(237,232,227,0.75); flex: 1; line-height: 1.4; }
+    .quote-line-price { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: var(--taupe-l); white-space: nowrap; }
+    .quote-total-row { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 20px; }
+    .quote-total-label { font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(237,232,227,0.45); }
+    .quote-total-price { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; color: var(--cream-light); line-height: 1; }
+    .quote-total-time { font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 300; color: rgba(237,232,227,0.4); letter-spacing: 0.05em; margin-top: 4px; }
+    .quote-divider { height: 1px; background: rgba(237,232,227,0.1); margin: 20px 0; }
+    .quote-disclaimer { font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 300; font-style: italic; color: rgba(237,232,227,0.3); line-height: 1.7; margin-top: 16px; }
+
+    /* ══ TESTIMONIALS ══ */
+    #testimonials { background: var(--chestnut); position: relative; overflow: hidden; }
+    #testimonials::before { content: ''; position: absolute; top: -60%; right: -20%; width: 80%; height: 200%; pointer-events: none; background: radial-gradient(ellipse, rgba(253,250,247,0.04) 0%, transparent 70%); }
+    .testimonial-card { background: rgba(253,250,247,0.07); border: 1px solid rgba(253,250,247,0.12); border-radius: 4px; padding: 40px 32px; transition: background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease; }
+    .testimonial-card:hover { background: rgba(253,250,247,0.12); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(61,43,31,0.25); }
+    .testimonial-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 300; font-style: italic; line-height: 1.75; color: rgba(253,250,247,0.92); }
+    .testimonial-stars { color: var(--taupe-l); letter-spacing: 2px; font-size: 0.9rem; }
+    .testimonial-name { font-family: 'Jost', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; color: rgba(253,250,247,0.6); }
+    .testimonial-divider { width: 32px; height: 1px; background: var(--taupe-l); opacity: 0.5; }
+
+    /* ══ BOOK CTA ══ */
+    #book { background: var(--bark); position: relative; overflow: hidden; }
+    #book::before { content: ''; position: absolute; top: -40%; left: -20%; width: 70%; height: 200%; background: radial-gradient(ellipse, rgba(123,82,65,0.4) 0%, transparent 70%); pointer-events: none; }
+    #book::after { content: ''; position: absolute; bottom: -40%; right: -20%; width: 70%; height: 200%; background: radial-gradient(ellipse, rgba(184,150,126,0.18) 0%, transparent 70%); pointer-events: none; }
+    .book-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 6.2rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; color: var(--cream-light); }
+    .book-headline em { font-style: italic; color: var(--taupe-l); }
+    .book-sub { font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300; line-height: 1.85; letter-spacing: 0.03em; color: rgba(237,232,227,0.65); }
+
+    /* ══ FOOTER ══ */
+    footer { background: var(--bark); }
+    .footer-link { font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; color: rgba(237,232,227,0.5); text-decoration: none; transition: color 0.25s ease; }
+    .footer-link:hover { color: rgba(237,232,227,0.85); }
+    .footer-divider { background: rgba(237,232,227,0.1); height: 1px; }
+    .social-link { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(184,150,126,0.3); display: flex; align-items: center; justify-content: center; color: rgba(237,232,247,0.55); text-decoration: none; transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.25s; }
+    .social-link:hover { border-color: var(--taupe); color: var(--cream-light); background: rgba(184,150,126,0.15); transform: translateY(-2px); }
+    .contact-item { display: flex; align-items: center; gap: 12px; font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; color: rgba(253,250,247,0.75); text-decoration: none; transition: color 0.25s; }
+    .contact-item:hover { color: var(--cream-light); }
+    .contact-icon { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(184,150,126,0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ══════════════════════════════════════════
+       ANIMATION SYSTEM
+       All elements start visible by default.
+       JS adds the hidden state + removes it on scroll.
+       This prevents blank pages if JS is slow.
+    ══════════════════════════════════════════ */
+
+    /* Pulse glow on CTA */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 2px 8px rgba(123,82,65,0.15), 0 8px 24px rgba(123,82,65,0.1); }
+      50%       { box-shadow: 0 4px 20px rgba(123,82,65,0.4), 0 14px 40px rgba(123,82,65,0.22); }
+    }
+
+    /* Float for badge */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* Fade up for quote lines */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll-reveal: JS adds .sr-hidden when animations initialise,
+       then removes it (.sr-visible) when element enters viewport.
+       Elements without JS remain fully visible. */
+    .sr-hidden-up    { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .sr-hidden-left  { opacity: 0; transform: translateX(-40px); transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .sr-hidden-right { opacity: 0; transform: translateX(40px);  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .sr-hidden-scale { opacity: 0; transform: scale(0.92);       transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.34,1.56,0.64,1); }
+    .sr-hidden-clip  { clip-path: inset(0 0 100% 0);             transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sr-visible { opacity: 1; transform: none; clip-path: none; }
+
+    /* Stagger delays */
+    .sd1 { transition-delay: 0.08s !important; }
+    .sd2 { transition-delay: 0.16s !important; }
+    .sd3 { transition-delay: 0.25s !important; }
+    .sd4 { transition-delay: 0.34s !important; }
+    .sd5 { transition-delay: 0.44s !important; }
+    .sd6 { transition-delay: 0.56s !important; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- ══════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════ -->
+  <nav id="nav">
+    <div class="nav-inner">
+
+      <!-- LOGO — new wordmark PNG, mix-blend-mode blends out the white background -->
+      <a href="#hero" class="nav-logo-link" aria-label="Hair By Yollie — Home">
+        <img src="brand_assets/Photoroom_20260526_153208.PNG"
+             alt="Hair By Yollie"
+             class="nav-logo" />
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-8 list-none">
+        <li><a href="#services"     class="nav-link">Services</a></li>
+        <li><a href="#about"        class="nav-link">About</a></li>
+        <li><a href="#gallery"      class="nav-link">Gallery</a></li>
+        <li><a href="#quote"        class="nav-link">Pricing</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#book"         class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-5">
+        <a href="tel:0478736258"
+           class="hidden lg:inline-flex font-body text-xs font-medium tracking-widest uppercase"
+           style="color:var(--chestnut);text-decoration:none;transition:color .25s;"
+           onmouseover="this.style.color='var(--chestnut-d)'"
+           onmouseout="this.style.color='var(--chestnut)'">0478 736 258</a>
+        <a href="#book" class="btn-primary" style="font-size:0.72rem;padding:11px 24px;">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-ring" style="width:380px;height:380px;top:-100px;left:-100px;"></div>
+    <div class="hero-ring" style="width:180px;height:180px;top:55%;left:42%;"></div>
+
+    <!-- Text Column — no animation wrappers, content is always visible -->
+    <div class="hero-text-col">
+      <div class="max-w-lg">
+
+        <p class="section-eyebrow mb-6" data-sr="up">Hectorville's Boutique Hair Salon</p>
+
+        <h1 class="hero-headline mb-6" aria-label="Where every strand tells your story.">
+          <span class="hero-line-wrap"><span class="hero-line-inner" data-line="0">Where every</span></span>
+          <span class="hero-line-wrap"><span class="hero-line-inner" data-line="1">strand tells</span></span>
+          <span class="hero-line-wrap"><span class="hero-line-inner" data-line="2"><em>your story.</em></span></span>
+        </h1>
+
+        <div class="hero-divider mb-7" data-sr="up" data-sr-delay="4"></div>
+
+        <p class="hero-sub mb-10" data-sr="up" data-sr-delay="4">
+          Expert cuts, transformative colour, and bespoke styling —
+          crafted with care by Yollie at her intimate Hectorville studio.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4" data-sr="up" data-sr-delay="5">
+          <a href="#book" class="btn-primary">
+            <span>Book Your Visit</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#quote" class="btn-outline">View Pricing</a>
+        </div>
+
+        <div class="flex items-center gap-8 mt-12" data-sr="up" data-sr-delay="6">
+          <div>
+            <p class="font-display text-3xl font-light" style="color:var(--chestnut);"><span class="counter" data-count="8" data-suffix="+">8+</span></p>
+            <p class="font-body text-xs tracking-wider uppercase mt-0.5" style="color:var(--bark);opacity:0.6;">Years Experience</p>
+          </div>
+          <div style="width:1px;height:36px;background:var(--taupe-l);opacity:0.45;"></div>
+          <div>
+            <p class="font-display text-3xl font-light" style="color:var(--chestnut);"><span class="counter" data-count="500" data-suffix="+">500+</span></p>
+            <p class="font-body text-xs tracking-wider uppercase mt-0.5" style="color:var(--bark);opacity:0.6;">Happy Clients</p>
+          </div>
+          <div style="width:1px;height:36px;background:var(--taupe-l);opacity:0.45;"></div>
+          <div>
+            <p class="font-display text-3xl font-light" style="color:var(--chestnut);">5★</p>
+            <p class="font-body text-xs tracking-wider uppercase mt-0.5" style="color:var(--bark);opacity:0.6;">Rated Salon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Column -->
+    <div class="hero-img-col">
+      <img id="hero-img" src="brand_assets/ss4.png" alt="Beautiful hair by Yollie" />
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TICKER
+  ══════════════════════════════════════ -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Cuts &amp; Styling</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Balayage &amp; Highlights</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Toning &amp; Glossing</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Keratin Treatments</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Bridal &amp; Special Occasions</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Extensions</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Blowouts</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Cuts &amp; Styling</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Balayage &amp; Highlights</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Toning &amp; Glossing</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Keratin Treatments</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Bridal &amp; Special Occasions</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Extensions</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Blowouts</span><span class="ticker-item ticker-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════ -->
+  <section id="services" class="py-28 px-6 md:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <p class="section-eyebrow mb-4" data-sr="up">What We Offer</p>
+        <h2 class="section-title text-5xl md:text-6xl mb-6" data-sr="up" data-sr-delay="2">Our Services</h2>
+        <div class="ornament" data-sr="up" data-sr-delay="3">
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.85rem;">crafted with intention</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="service-card" data-sr="left">
+          <p class="service-num mb-4">01</p>
+          <h3 class="service-name mb-3">Cuts &amp; Styling</h3>
+          <p class="service-desc mb-6">Precision haircuts tailored to your face shape, hair texture, and lifestyle. From classic bobs to textured layers — every cut is a conversation.</p>
+          <div class="flex flex-wrap gap-2"><span class="service-tag">Women's Cut</span><span class="service-tag">Men's Cut</span><span class="service-tag">Blow Dry</span></div>
+        </div>
+        <div class="service-card" data-sr="up" data-sr-delay="2">
+          <p class="service-num mb-4">02</p>
+          <h3 class="service-name mb-3">Colour &amp; Highlights</h3>
+          <p class="service-desc mb-6">Sun-kissed balayage, seamless foils, bold full-colour — Yollie's colour work is designed to complement your natural beauty and grow out beautifully.</p>
+          <div class="flex flex-wrap gap-2"><span class="service-tag">Balayage</span><span class="service-tag">Foils</span><span class="service-tag">Full Colour</span></div>
+        </div>
+        <div class="service-card" data-sr="right" data-sr-delay="1">
+          <p class="service-num mb-4">03</p>
+          <h3 class="service-name mb-3">Toning &amp; Glossing</h3>
+          <p class="service-desc mb-6">Refresh, tone, and revive your colour with a glossing treatment — transforming dull hair into luminous, vibrant locks in a single visit.</p>
+          <div class="flex flex-wrap gap-2"><span class="service-tag">Toner</span><span class="service-tag">Gloss</span><span class="service-tag">Bond Repair</span></div>
+        </div>
+        <div class="service-card" data-sr="left" data-sr-delay="2">
+          <p class="service-num mb-4">04</p>
+          <h3 class="service-name mb-3">Treatments</h3>
+          <p class="service-desc mb-6">Restore strength, softness, and shine with keratin smoothing, deep conditioning, and bond-building treatments for all hair types.</p>
+          <div class="flex flex-wrap gap-2"><span class="service-tag">Keratin</span><span class="service-tag">Deep Condition</span><span class="service-tag">Olaplex</span></div>
+        </div>
+        <div class="service-card" data-sr="up" data-sr-delay="3">
+          <p class="service-num mb-4">05</p>
+          <h3 class="service-name mb-3">Blowouts &amp; Updos</h3>
+          <p class="service-desc mb-6">Whether you're stepping out for date night or heading into a big meeting, a luxury blowout or polished updo makes the difference.</p>
+          <div class="flex flex-wrap gap-2"><span class="service-tag">Blowout</span><span class="service-tag">Updo</span><span class="service-tag">Express Styling</span></div>
+        </div>
+        <div class="service-card" data-sr="right" data-sr-delay="4">
+          <p class="service-num mb-4">06</p>
+          <h3 class="service-name mb-3">Bridal &amp; Occasions</h3>
+          <p class="service-desc mb-6">Your wedding day deserves perfection. Yollie offers bespoke bridal packages, trials, and day-of styling for the entire bridal party.</p>
+          <div class="flex flex-wrap gap-2"><span class="service-tag">Bridal</span><span class="service-tag">Trials</span><span class="service-tag">Party Styling</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════ -->
+  <section id="about" class="py-28 px-6 md:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+        <div class="about-img" style="height:610px;" data-sr="clip">
+          <img src="brand_assets/ss3.png" alt="Hair By Yollie salon" loading="lazy" />
+          <div class="about-badge">
+            <span class="about-badge-num">8+</span>
+            <span class="about-badge-label">Years<br/>of Craft</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-eyebrow mb-4" data-sr="up">The Person Behind the Chair</p>
+          <h2 class="section-title text-5xl md:text-6xl mb-8" data-sr="up" data-sr-delay="2">
+            Meet<br /><em style="font-style:italic;color:var(--chestnut);">Yollie.</em>
+          </h2>
+          <p class="font-body text-sm font-light leading-loose mb-6" style="color:var(--chestnut-d);opacity:0.85;" data-sr="up" data-sr-delay="3">
+            At Hair By Yollie, every appointment is more than a hair service — it's a personalised experience designed around <em>you</em>. Based in her intimate Hectorville studio, Yollie brings years of expertise, a genuine love for her craft, and an attentive ear to every client.
+          </p>
+          <p class="font-body text-sm font-light leading-loose mb-10" style="color:var(--chestnut-d);opacity:0.85;" data-sr="up" data-sr-delay="3">
+            Specialising in lived-in colour, precision cuts, and transformative treatments, Yollie's approach is rooted in understanding each client's unique hair goals — and bringing them to life with skill and intention.
+          </p>
+          <div class="flex items-center gap-10 mb-10" data-sr="up" data-sr-delay="4">
+            <div>
+              <p class="stat-num"><span class="counter" data-count="500" data-suffix="+">500+</span></p>
+              <p class="stat-label mt-1">Happy Clients</p>
+            </div>
+            <div style="width:1px;height:40px;background:var(--taupe-l);opacity:0.5;"></div>
+            <div>
+              <p class="stat-num">100%</p>
+              <p class="stat-label mt-1">5-Star Reviews</p>
+            </div>
+            <div style="width:1px;height:40px;background:var(--taupe-l);opacity:0.5;"></div>
+            <div>
+              <p class="stat-num"><span class="counter" data-count="8" data-suffix="+">8+</span></p>
+              <p class="stat-label mt-1">Years Experience</p>
+            </div>
+          </div>
+          <a href="#book" class="btn-primary" data-sr="up" data-sr-delay="5">
+            <span>Book With Yollie</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       GALLERY
+  ══════════════════════════════════════ -->
+  <section id="gallery" class="py-28 px-6 md:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <p class="section-eyebrow mb-4" data-sr="up">The Work</p>
+        <h2 class="section-title text-5xl md:text-6xl mb-6" data-sr="up" data-sr-delay="2">Gallery</h2>
+        <p class="font-body text-sm font-light leading-loose" style="color:var(--chestnut-d);opacity:0.75;max-width:420px;margin:0 auto;" data-sr="up" data-sr-delay="3">
+          A glimpse into the transformations that happen at Hair By Yollie.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-item--tall" data-sr="left">
+          <img src="brand_assets/ss1.png" alt="Balayage transformation" loading="lazy" />
+          <div class="gallery-overlay"><p class="gallery-overlay-text">Sun-kissed balayage</p></div>
+        </div>
+        <div class="gallery-item" data-sr="up" data-sr-delay="2">
+          <img src="brand_assets/ss2.png" alt="Highlights and colour" loading="lazy" />
+          <div class="gallery-overlay"><p class="gallery-overlay-text">Lived-in highlights</p></div>
+        </div>
+        <div class="gallery-item" data-sr="right" data-sr-delay="3">
+          <img src="brand_assets/ss4.png" alt="Golden blonde waves" loading="lazy" />
+          <div class="gallery-overlay"><p class="gallery-overlay-text">Golden waves</p></div>
+        </div>
+        <div class="gallery-item gallery-item--wide" data-sr="up" data-sr-delay="4">
+          <img src="brand_assets/ss3.png" alt="Hair By Yollie salon" loading="lazy" style="object-position:center 20%;" />
+          <div class="gallery-overlay"><p class="gallery-overlay-text">Beautiful dark waves</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       QUOTE CALCULATOR
+  ══════════════════════════════════════ -->
+  <section id="quote" class="py-28 px-6 md:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="section-eyebrow mb-4" data-sr="up">No Surprises</p>
+        <h2 class="section-title text-5xl md:text-6xl mb-6" data-sr="up" data-sr-delay="2">Build Your Quote</h2>
+        <p class="font-body text-sm font-light leading-loose" style="color:var(--chestnut-d);opacity:0.75;max-width:440px;margin:0 auto;" data-sr="up" data-sr-delay="3">
+          Select your services below for an instant price estimate. Mix and match — we'll add it all up for you.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+
+        <!-- Service Picker -->
+        <div class="lg:col-span-3" data-sr="left">
+          <div class="mb-6">
+            <p class="font-body text-xs font-medium tracking-widest uppercase mb-4" style="color:var(--taupe);">General Services</p>
+            <div class="quote-service-item" data-id="s1"  data-price="50"  data-mins="30"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">In Salon Consultation</span><span class="quote-service-duration">30 mins</span><span class="quote-service-price">$50</span></div>
+            <div class="quote-service-item" data-id="s2"  data-price="93"  data-mins="45"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Shampoo, Cut &amp; Blowdry</span><span class="quote-service-duration">45 mins</span><span class="quote-service-price">$93</span></div>
+            <div class="quote-service-item" data-id="s3"  data-price="105" data-mins="90"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Tint &amp; Dry Off</span><span class="quote-service-duration">1 hr 30 mins</span><span class="quote-service-price">$105</span></div>
+            <div class="quote-service-item" data-id="s4"  data-price="188" data-mins="120" onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Tint &amp; Shampoo, Cut &amp; Blowdry</span><span class="quote-service-duration">2 hrs</span><span class="quote-service-price">$188</span></div>
+            <div class="quote-service-item" data-id="s5"  data-price="153" data-mins="60"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Toner, Shampoo, Cut &amp; Blowdry</span><span class="quote-service-duration">1 hr</span><span class="quote-service-price">$153</span></div>
+          </div>
+          <div class="mb-6">
+            <p class="font-body text-xs font-medium tracking-widest uppercase mb-4" style="color:var(--taupe);">Foils &amp; Colour</p>
+            <div class="quote-service-item" data-id="s6"  data-price="226" data-mins="120" onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Half Head of Foils, Toner &amp; Dry Off</span><span class="quote-service-duration">2 hrs</span><span class="quote-service-price">$226</span></div>
+            <div class="quote-service-item" data-id="s7"  data-price="290" data-mins="135" onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Full Head of Foils, Toner &amp; Dry Off</span><span class="quote-service-duration">2 hrs 15 mins</span><span class="quote-service-price">$290</span></div>
+            <div class="quote-service-item" data-id="s8"  data-price="309" data-mins="150" onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Half Head of Foils, Toner, Cut &amp; Blowdry</span><span class="quote-service-duration">2 hrs 30 mins</span><span class="quote-service-price">$309</span></div>
+            <div class="quote-service-item" data-id="s9"  data-price="373" data-mins="165" onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Full Head Foils, Toner, Cut &amp; Blowdry</span><span class="quote-service-duration">2 hrs 45 mins</span><span class="quote-service-price">$373</span></div>
+          </div>
+          <div class="mb-6">
+            <p class="font-body text-xs font-medium tracking-widest uppercase mb-4" style="color:var(--taupe);">Extensions</p>
+            <div class="quote-service-item" data-id="s10" data-price="125" data-mins="60"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">1 Row Weft Move Up</span><span class="quote-service-duration">1 hr</span><span class="quote-service-price">$125</span></div>
+            <div class="quote-service-item" data-id="s11" data-price="250" data-mins="105" onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">2 Row Weft Move Up</span><span class="quote-service-duration">1 hr 45 mins</span><span class="quote-service-price">$250</span></div>
+          </div>
+          <div>
+            <p class="font-body text-xs font-medium tracking-widest uppercase mb-4" style="color:var(--taupe);">Blowdry</p>
+            <div class="quote-service-item" data-id="s12" data-price="68"  data-mins="30"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Short Blowdry</span><span class="quote-service-duration">30 mins</span><span class="quote-service-price">$68</span></div>
+            <div class="quote-service-item" data-id="s13" data-price="78"  data-mins="45"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Medium Blowdry</span><span class="quote-service-duration">45 mins</span><span class="quote-service-price">$78</span></div>
+            <div class="quote-service-item" data-id="s14" data-price="90"  data-mins="45"  onclick="toggleService(this)"><div class="quote-check"><svg class="quote-check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="quote-service-name">Long Blowdry</span><span class="quote-service-duration">45 mins</span><span class="quote-service-price">$90</span></div>
+          </div>
+        </div>
+
+        <!-- Summary Panel -->
+        <div class="lg:col-span-2" data-sr="right">
+          <div class="quote-summary-panel">
+            <p class="quote-summary-title">Your Quote</p>
+            <p class="quote-summary-subtitle">ESTIMATED TOTAL</p>
+            <div id="quote-empty" class="quote-empty">
+              <div class="quote-empty-icon">✂️</div>
+              <p class="quote-empty-text">Select services from the left to build your personalised quote.</p>
+            </div>
+            <div id="quote-items" style="display:none;">
+              <div id="quote-lines"></div>
+              <div class="quote-divider"></div>
+              <div class="quote-total-row">
+                <div>
+                  <p class="quote-total-label">Estimated Total</p>
+                  <p class="quote-total-time" id="quote-time">—</p>
+                </div>
+                <p class="quote-total-price" id="quote-total">$0</p>
+              </div>
+              <div class="quote-divider"></div>
+              <a href="#book" class="btn-primary-light" style="justify-content:center;width:100%;display:flex;">
+                <span>Book This Visit</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <button onclick="clearQuote()" style="display:block;width:100%;margin-top:10px;font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(237,232,227,0.3);background:none;border:none;cursor:pointer;padding:8px;transition:color 0.2s;" onmouseover="this.style.color='rgba(237,232,227,0.6)'" onmouseout="this.style.color='rgba(237,232,227,0.3)'">Clear all</button>
+            </div>
+            <p class="quote-disclaimer">* Prices are estimates and may vary depending on hair length, density, and service requirements. Final pricing confirmed at your appointment.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════ -->
+  <section id="testimonials" class="py-28 px-6 md:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <p class="section-eyebrow mb-4" style="color:rgba(212,184,165,0.85);" data-sr="up">Client Love</p>
+        <h2 class="section-title text-5xl md:text-6xl mb-6" style="color:var(--cream-light);" data-sr="up" data-sr-delay="2">What Our Clients Say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="testimonial-card" data-sr="left">
+          <p class="testimonial-stars mb-5">★★★★★</p>
+          <p class="testimonial-quote mb-6">"Yollie is honestly a magician. I came in with a vague idea and left with the most beautiful balayage I've ever had. The salon has such a warm, relaxed vibe — I felt completely at ease the entire time."</p>
+          <div class="testimonial-divider mb-4"></div>
+          <p class="testimonial-name">Sarah M. — Hectorville</p>
+        </div>
+        <div class="testimonial-card" data-sr="up" data-sr-delay="3">
+          <p class="testimonial-stars mb-5">★★★★★</p>
+          <p class="testimonial-quote mb-6">"I've been seeing Yollie for two years now and I wouldn't go anywhere else. She remembers every detail, gives genuinely great advice, and my hair has never been healthier."</p>
+          <div class="testimonial-divider mb-4"></div>
+          <p class="testimonial-name">Jade R. — Campbelltown</p>
+        </div>
+        <div class="testimonial-card" data-sr="right" data-sr-delay="2">
+          <p class="testimonial-stars mb-5">★★★★★</p>
+          <p class="testimonial-quote mb-6">"Had my bridal hair done by Yollie and she absolutely nailed the vision. So professional, so calming on the day — I had not a single worry. Couldn't recommend her more highly."</p>
+          <div class="testimonial-divider mb-4"></div>
+          <p class="testimonial-name">Emma T. — Norwood</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BOOKING CTA
+  ══════════════════════════════════════ -->
+  <section id="book" class="py-32 px-6 md:px-10 lg:px-16">
+    <div class="max-w-5xl mx-auto text-center" style="position:relative;z-index:2;">
+      <p class="section-eyebrow mb-6" style="color:rgba(212,184,165,0.8);" data-sr="up">Ready for a Change?</p>
+      <h2 class="book-headline mb-8" data-sr="up" data-sr-delay="2">
+        Let's create<br />something <em>beautiful</em><br />together.
+      </h2>
+      <p class="book-sub mb-12 max-w-md mx-auto" data-sr="up" data-sr-delay="3">
+        Book your appointment or give Yollie a call. New clients always welcome.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mb-16" data-sr="up" data-sr-delay="4">
+        <a href="tel:0478736258" class="btn-primary-light">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.5 9.5c0 .3-.1.6-.2.9-.1.3-.3.5-.5.6-.4.3-.8.5-1.3.5-1 0-2.2-.5-3.6-1.6S4.6 7.5 3.8 6.4 2.5 4.4 2.5 3.5c0-.5.1-.9.4-1.3.2-.3.5-.5.9-.6.1 0 .2-.1.3-.1.3 0 .5.1.7.4l1 1.4c.2.2.3.5.3.7 0 .3-.1.5-.3.7l-.4.4c0 .1 0 .1.1.2.3.5.7 1 1.2 1.6.5.5 1 1 1.6 1.3.1 0 .1.1.2.1l.4-.4c.2-.2.4-.3.7-.3.2 0 .4.1.7.3l1.4 1c.3.2.4.5.4.8z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Call 0478 736 258</span>
+        </a>
+        <a href="mailto:hairbyyollie@gmail.com" class="btn-outline" style="border-color:rgba(212,184,165,0.5);color:var(--cream-light);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 4l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span>Send an Email</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-sr="up" data-sr-delay="5">
+        <div style="background:rgba(253,250,247,0.06);border:1px solid rgba(253,250,247,0.1);border-radius:4px;padding:28px 24px;transition:background 0.3s,transform 0.35s cubic-bezier(0.34,1.4,0.64,1);" onmouseover="this.style.background='rgba(253,250,247,0.1)';this.style.transform='translateY(-6px)'" onmouseout="this.style.background='rgba(253,250,247,0.06)';this.style.transform=''">
+          <div style="font-size:1.4rem;margin-bottom:12px;">📍</div>
+          <p class="font-display text-lg font-light mb-2" style="color:var(--cream-light);">Location</p>
+          <p class="font-body text-xs font-light leading-loose" style="color:rgba(237,232,227,0.65);">28A Glynburn Rd<br/>Hectorville, SA</p>
+        </div>
+        <div style="background:rgba(253,250,247,0.06);border:1px solid rgba(253,250,247,0.1);border-radius:4px;padding:28px 24px;transition:background 0.3s,transform 0.35s cubic-bezier(0.34,1.4,0.64,1);" onmouseover="this.style.background='rgba(253,250,247,0.1)';this.style.transform='translateY(-6px)'" onmouseout="this.style.background='rgba(253,250,247,0.06)';this.style.transform=''">
+          <div style="font-size:1.4rem;margin-bottom:12px;">📞</div>
+          <p class="font-display text-lg font-light mb-2" style="color:var(--cream-light);">Phone</p>
+          <a href="tel:0478736258" class="font-body text-xs font-light" style="color:rgba(237,232,227,0.65);text-decoration:none;transition:color .25s;" onmouseover="this.style.color='rgba(237,232,227,0.95)'" onmouseout="this.style.color='rgba(237,232,227,0.65)'">0478 736 258</a>
+        </div>
+        <div style="background:rgba(253,250,247,0.06);border:1px solid rgba(253,250,247,0.1);border-radius:4px;padding:28px 24px;transition:background 0.3s,transform 0.35s cubic-bezier(0.34,1.4,0.64,1);" onmouseover="this.style.background='rgba(253,250,247,0.1)';this.style.transform='translateY(-6px)'" onmouseout="this.style.background='rgba(253,250,247,0.06)';this.style.transform=''">
+          <div style="font-size:1.4rem;margin-bottom:12px;">🕐</div>
+          <p class="font-display text-lg font-light mb-2" style="color:var(--cream-light);">Hours</p>
+          <p class="font-body text-xs font-light leading-loose" style="color:rgba(237,232,227,0.65);">Tue – Sat<br/>9:00 am – 5:00 pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="py-16 px-6 md:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+        <div data-sr="left">
+          <!-- Footer uses original Brand Logo with light treatment on dark bg -->
+          <div class="mb-5">
+            <img src="brand_assets/Brand Logo.jpg" alt="Hair By Yollie"
+                 style="height:72px;opacity:0.85;border-radius:2px;filter:brightness(1.1) saturate(0.6);" />
+          </div>
+          <p class="font-body text-xs font-light leading-loose mb-6" style="color:rgba(237,232,227,0.5);max-width:220px;">Your boutique hair studio in the heart of Hectorville.</p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="social-link" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+
+        <div data-sr="up" data-sr-delay="3">
+          <p class="font-body text-xs tracking-widest uppercase mb-6" style="color:rgba(237,232,227,0.35);">Navigate</p>
+          <ul class="space-y-3 list-none">
+            <li><a href="#services"     class="footer-link">Services</a></li>
+            <li><a href="#about"        class="footer-link">About Yollie</a></li>
+            <li><a href="#gallery"      class="footer-link">Gallery</a></li>
+            <li><a href="#quote"        class="footer-link">Pricing &amp; Quote</a></li>
+            <li><a href="#testimonials" class="footer-link">Reviews</a></li>
+            <li><a href="#book"         class="footer-link">Book an Appointment</a></li>
+          </ul>
+        </div>
+
+        <div data-sr="right">
+          <p class="font-body text-xs tracking-widest uppercase mb-6" style="color:rgba(237,232,227,0.35);">Get in Touch</p>
+          <ul class="space-y-4 list-none">
+            <li><a href="tel:0478736258" class="contact-item" style="color:rgba(237,232,227,0.6);text-decoration:none;" onmouseover="this.style.color='rgba(237,232,227,0.9)'" onmouseout="this.style.color='rgba(237,232,227,0.6)'"><span class="contact-icon" style="border-color:rgba(184,150,126,0.25);color:var(--taupe);"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M12.5 9.5c0 .3-.1.6-.2.9-.1.3-.3.5-.5.6-.4.3-.8.5-1.3.5-1 0-2.2-.5-3.6-1.6S4.6 7.5 3.8 6.4 2.5 4.4 2.5 3.5c0-.5.1-.9.4-1.3.2-.3.5-.5.9-.6.1 0 .2-.1.3-.1.3 0 .5.1.7.4l1 1.4c.2.2.3.5.3.7 0 .3-.1.5-.3.7l-.4.4c0 .1 0 .1.1.2.3.5.7 1 1.2 1.6.5.5 1 1 1.6 1.3.1 0 .1.1.2.1l.4-.4c.2-.2.4-.3.7-.3.2 0 .4.1.7.3l1.4 1c.3.2.4.5.4.8z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>0478 736 258</a></li>
+            <li><span class="contact-item" style="color:rgba(237,232,227,0.6);"><span class="contact-icon" style="border-color:rgba(184,150,126,0.25);color:var(--taupe);"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm0 0v5.5l3 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>Tue – Sat, 9am – 5pm</span></li>
+            <li><span class="contact-item" style="color:rgba(237,232,227,0.6);"><span class="contact-icon" style="border-color:rgba(184,150,126,0.25);color:var(--taupe);"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1.5C4.5 1.5 2.5 3.5 2.5 6c0 3.5 4.5 6.5 4.5 6.5S11.5 9.5 11.5 6c0-2.5-2-4.5-4.5-4.5zm0 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>28A Glynburn Rd, Hectorville</span></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="footer-divider mb-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="footer-link" style="font-size:0.72rem;">© 2025 Hair By Yollie. All rights reserved.</p>
+        <p class="footer-link" style="font-size:0.72rem;">28A Glynburn Rd, Hectorville SA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       JAVASCRIPT — structured to avoid TDZ bugs
+  ══════════════════════════════════════ -->
+  <script>
+  (function() {
+    // ══ 1. ELEMENT REFERENCES (declare ALL first, use later) ══
+    const progressBar  = document.getElementById('scroll-progress');
+    const navEl        = document.getElementById('nav');
+    const heroImgEl    = document.getElementById('hero-img');
+    const aboutImgEl   = document.querySelector('.about-img img');   // safe — declared before any call
+    const heroLineEls  = document.querySelectorAll('.hero-line-inner');
+    const counterEls   = document.querySelectorAll('.counter');
+    const srEls        = document.querySelectorAll('[data-sr]');
+
+    // Delay map
+    const delayMap = { '1': 0.08, '2': 0.16, '3': 0.25, '4': 0.34, '5': 0.44, '6': 0.56 };
+    // Direction → hidden class
+    const dirClass = { up: 'sr-hidden-up', left: 'sr-hidden-left', right: 'sr-hidden-right', scale: 'sr-hidden-scale', clip: 'sr-hidden-clip' };
+
+    // ══ 2. INIT SCROLL-REVEAL (add hidden state via JS so no-JS = visible) ══
+    srEls.forEach(el => {
+      const dir   = el.dataset.sr;
+      const delay = el.dataset.srDelay;
+      const cls   = dirClass[dir] || 'sr-hidden-up';
+      el.classList.add(cls);
+      if (delay && delayMap[delay]) el.style.transitionDelay = delayMap[delay] + 's';
+    });
+
+    // ══ 3. HERO HEADLINE — fire immediately ══
+    heroLineEls.forEach((line, i) => {
+      setTimeout(() => line.classList.add('in'), 180 + i * 160);
+    });
+
+    // Hero sr elements — fire immediately too
+    document.querySelectorAll('#hero [data-sr]').forEach(el => {
+      setTimeout(() => el.classList.add('sr-visible'), 100);
+    });
+
+    // ══ 4. INTERSECTION OBSERVER for below-fold ══
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sr-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    // Observe all except hero (hero fires immediately)
+    srEls.forEach(el => {
+      if (!el.closest('#hero')) io.observe(el);
+    });
+
+    // ══ 5. SCROLL HANDLER (single RAF, no variable TDZ issues) ══
+    let rafPending = false;
+
+    function onFrame() {
+      const sy      = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+      // Progress bar
+      progressBar.style.width = (maxScroll > 0 ? (sy / maxScroll) * 100 : 0) + '%';
+
+      // Nav sticky state
+      navEl.classList.toggle('scrolled', sy > 60);
+
+      // Hero image parallax
+      if (heroImgEl && sy < window.innerHeight * 1.5) {
+        heroImgEl.style.transform = 'scale(1.08) translateY(' + (sy * 0.09) + 'px)';
+      }
+
+      // About image parallax
+      if (aboutImgEl) {
+        const rect   = aboutImgEl.getBoundingClientRect();
+        const center = rect.top + rect.height / 2 - window.innerHeight / 2;
+        aboutImgEl.style.transform = 'translateY(' + (center * 0.06) + 'px)';
+      }
+
+      rafPending = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!rafPending) { rafPending = true; requestAnimationFrame(onFrame); }
+    }, { passive: true });
+
+    // Run once on load
+    onFrame();
+
+    // ══ 6. COUNTER ANIMATION ══
+    function runCounter(el, target, suffix, duration) {
+      const t0 = performance.now();
+      (function tick(now) {
+        const p   = Math.min((now - t0) / duration, 1);
+        const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+
+    const counterObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el     = entry.target;
+          runCounter(el, parseInt(el.dataset.count, 10), el.dataset.suffix || '', 1800);
+          counterObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counterEls.forEach(el => counterObs.observe(el));
+
+    // ══ 7. SERVICE CARD 3D TILT ══
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = 'translateY(-8px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+  })(); // end IIFE
+
+  // ══ 8. QUOTE CALCULATOR (global functions for onclick) ══
+  var selectedServices = new Map();
+
+  function formatDuration(m) {
+    var h = Math.floor(m / 60), r = m % 60;
+    if (h === 0) return r + ' mins';
+    if (r === 0) return h + ' hr' + (h > 1 ? 's' : '');
+    return h + ' hr' + (h > 1 ? 's' : '') + ' ' + r + ' mins';
+  }
+
+  function toggleService(el) {
+    var id    = el.dataset.id;
+    var price = parseInt(el.dataset.price, 10);
+    var mins  = parseInt(el.dataset.mins,  10);
+    var name  = el.querySelector('.quote-service-name').textContent;
+    if (selectedServices.has(id)) {
+      selectedServices.delete(id); el.classList.remove('selected');
+    } else {
+      selectedServices.set(id, { name: name, price: price, mins: mins }); el.classList.add('selected');
+    }
+    updateQuote();
+  }
+
+  function updateQuote() {
+    var empty = document.getElementById('quote-empty');
+    var items = document.getElementById('quote-items');
+    var lines = document.getElementById('quote-lines');
+    var total = document.getElementById('quote-total');
+    var time  = document.getElementById('quote-time');
+    if (selectedServices.size === 0) {
+      empty.style.display = 'block'; items.style.display = 'none'; return;
+    }
+    empty.style.display = 'none'; items.style.display = 'block';
+    var tPrice = 0, tMins = 0, html = '';
+    selectedServices.forEach(function(s) {
+      tPrice += s.price; tMins += s.mins;
+      html += '<div class="quote-line-item"><span class="quote-line-name">' + s.name + '</span><span class="quote-line-price">$' + s.price + '</span></div>';
+    });
+    lines.innerHTML = html;
+    total.textContent = '$' + tPrice;
+    time.textContent  = 'Est. ' + formatDuration(tMins);
+  }
+
+  function clearQuote() {
+    selectedServices.clear();
+    document.querySelectorAll('.quote-service-item.selected').forEach(function(el) { el.classList.remove('selected'); });
+    updateQuote();
+  }
+  </script>
+
+</body>
+</html>
